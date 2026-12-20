@@ -49,6 +49,18 @@ body {
   overflow-x: hidden;
 }
 
+main > section:not(.hero) {
+  border-top: 1px solid rgba(210, 164, 119, 0.24);
+}
+
+body.light-theme main > section:not(.hero) {
+  border-top-color: rgba(74, 48, 37, 0.28);
+}
+
+body.light-theme .today-section {
+  border-top-color: rgba(210, 164, 119, 0.62);
+}
+
 img,
 video {
   display: block;
@@ -295,6 +307,218 @@ a {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(210, 164, 119, 0.28);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ivory);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.theme-toggle:hover {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.theme-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+body.light-theme {
+  --espresso: #211713;
+  --cocoa: #35231C;
+  --roasted: #6D4A3D;
+  --ivory: #FFF9F0;
+  --cream: #FFF9F0;
+  --caramel: #A75E40;
+  background-color: #FFF9F0;
+  color: #211713;
+}
+
+body.light-theme .site-header {
+  background-color: rgba(33, 23, 19, 0.96);
+}
+
+body.light-theme .marquee,
+body.light-theme .reviews-section {
+  background-color: #E7D5BC;
+  color: #211713;
+}
+
+body.light-theme .intro-section,
+body.light-theme .menu-section,
+body.light-theme .gallery-section {
+  background-color: #FFF9F0;
+  color: #211713;
+}
+
+body.light-theme .interactive-studio {
+  background-color: #EAD8BD;
+  color: #211713;
+}
+
+body.light-theme .today-section {
+  background-color: #35231C;
+  color: #FFF9F0;
+}
+
+body.light-theme .gift-section {
+  background-color: #FFF9F0;
+  color: #211713;
+}
+
+body.light-theme .gift-section .editorial-label,
+body.light-theme .gift-section .studio-sub,
+body.light-theme .gift-section .section-title {
+  color: #211713;
+}
+
+body.light-theme .gift-section .section-title em {
+  color: #8F5038;
+}
+
+body.light-theme .gift-section .form-group input,
+body.light-theme .gift-section .form-group select,
+body.light-theme .gift-section .form-group textarea {
+  background-color: #FFFDF8;
+  color: #211713;
+  border-color: rgba(74, 48, 37, 0.32);
+}
+
+body.light-theme .gift-section .theme-btn {
+  background-color: transparent;
+  color: #211713;
+  border-color: rgba(74, 48, 37, 0.42);
+}
+
+body.light-theme .gift-section .theme-btn.active,
+body.light-theme .gift-section .theme-btn:hover {
+  background-color: #35231C;
+  color: #FFF9F0;
+  border-color: #35231C;
+}
+
+body.light-theme .studio-panel,
+body.light-theme .review-card {
+  background-color: #FFFDF8;
+  color: #211713;
+  border-color: rgba(74, 48, 37, 0.18);
+  box-shadow: 0 16px 35px rgba(74, 48, 37, 0.08);
+}
+
+body.light-theme .today-card {
+  background-color: #211713;
+  color: #FFF9F0;
+  border-color: rgba(210, 164, 119, 0.22);
+  box-shadow: 0 16px 35px rgba(33, 23, 19, 0.22);
+}
+
+body.light-theme .intro-lead,
+body.light-theme .editorial-quote p,
+body.light-theme .studio-sub,
+body.light-theme .box-item-name,
+body.light-theme .box-total,
+body.light-theme .mood-btn,
+body.light-theme .pairing-result h3,
+body.light-theme .collection-tab,
+body.light-theme .review-card blockquote {
+  color: #211713;
+}
+
+body.light-theme .today-section .section-title,
+body.light-theme .today-section .section-title em,
+body.light-theme .today-section .editorial-label,
+body.light-theme .today-card h3,
+body.light-theme .today-card p,
+body.light-theme .today-card .editorial-label,
+body.light-theme .menu-footnote {
+  color: #FFF9F0;
+}
+
+body.light-theme .intro-body,
+body.light-theme .pairing-result p,
+body.light-theme .today-card p,
+body.light-theme .menu-subtitle {
+  color: #5F4A3F;
+}
+
+body.light-theme .today-card p {
+  color: rgba(255, 249, 240, 0.82);
+}
+
+body.light-theme .box-item-row,
+body.light-theme .pairing-result,
+body.light-theme .today-card,
+body.light-theme .review-card {
+  border-color: rgba(74, 48, 37, 0.18);
+}
+
+body.light-theme .box-item-row,
+body.light-theme .pairing-result {
+  background-color: #F6EBDD;
+}
+
+body.light-theme .collection-tab,
+body.light-theme .mood-btn,
+body.light-theme .qty-btn {
+  color: #211713;
+  border-color: rgba(74, 48, 37, 0.28);
+}
+
+body.light-theme .today-section .collection-tab {
+  color: #FFF9F0;
+  border-color: rgba(210, 164, 119, 0.42);
+}
+
+body.light-theme .collection-tab.active,
+body.light-theme .collection-tab:hover,
+body.light-theme .mood-btn.active,
+body.light-theme .mood-btn:hover,
+body.light-theme .qty-btn:hover {
+  color: #FFF9F0;
+}
+
+body.light-theme .section-title,
+body.light-theme .menu-subtitle,
+body.light-theme .gallery-subtitle,
+body.light-theme .compare-labels .editorial-label,
+body.light-theme .review-author {
+  color: #211713;
+}
+
+body.light-theme .compare-container {
+  border: 5px solid #35231C;
+  box-shadow: 0 18px 38px rgba(74, 48, 37, 0.18);
+}
+
+body.light-theme .compare-handle {
+  width: 3px;
+  background-color: #FFF9F0;
+  filter: drop-shadow(0 2px 5px rgba(33, 23, 19, 0.55));
+}
+
+body.light-theme .compare-handle span {
+  background-color: #B86B49;
+  color: #FFF9F0;
+  border: 2px solid #FFF9F0;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+body.light-theme .compare-labels .editorial-label {
+  background-color: #35231C;
+  color: #FFF9F0;
+  padding: 7px 10px;
+  border-radius: 2px;
 }
 
 .header-cta {
@@ -1044,198 +1268,6 @@ a {
 }
 
 /* ==========================================
-   SECTION 7: THE CRAFT & TEXTURE REVEAL
-   ========================================== */
-
-.craft-section {
-  background-color: var(--ivory);
-  color: var(--espresso);
-}
-
-.craft-section .editorial-label {
-  color: var(--terracotta);
-}
-
-.craft-section .section-title em {
-  color: var(--terracotta);
-}
-
-.craft-top-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
-}
-
-.craft-lead {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.2vw, 32px);
-  line-height: 1.35;
-  margin-top: 24px;
-}
-
-.compare-container {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius);
-  user-select: none;
-}
-
-.compare-img-base {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.compare-overlay {
-  position: absolute;
-  inset: 0;
-  width: 50%;
-  overflow: hidden;
-}
-
-.compare-overlay img {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-
-.compare-handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background-color: var(--cream);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.compare-handle span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: var(--terracotta);
-  color: var(--cream);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-}
-
-.compare-range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: ew-resize;
-}
-
-.compare-labels {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
-}
-
-.process-timeline {
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(74, 48, 37, 0.2);
-}
-
-.process-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.process-step {
-  padding: 10px 18px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid rgba(74, 48, 37, 0.3);
-  border-radius: 2px;
-  color: var(--espresso);
-}
-
-.process-step.active,
-.process-step:hover {
-  background-color: var(--espresso);
-  border-color: var(--espresso);
-  color: var(--ivory);
-}
-
-.process-detail {
-  margin-top: 24px;
-  padding: 24px;
-  background-color: var(--cream);
-  border-left: 3px solid var(--terracotta);
-}
-
-.process-detail h3 {
-  font-family: var(--font-display);
-  font-size: 28px;
-  color: var(--espresso);
-}
-
-.process-detail p {
-  color: var(--roasted);
-  margin-top: 8px;
-}
-
-/* ==========================================
-   SECTION 8: BAKE JOURNAL
-   ========================================== */
-
-.journal-section {
-  background-color: var(--espresso);
-}
-
-.journal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 44px;
-}
-
-.journal-card {
-  background-color: var(--cocoa);
-  border: 1px solid rgba(210, 164, 119, 0.14);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.journal-card img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.journal-body {
-  padding: 24px;
-}
-
-.journal-body h3 {
-  font-family: var(--font-display);
-  font-size: 28px;
-  color: var(--ivory);
-  margin-top: 10px;
-}
-
-.journal-body p {
-  color: rgba(242, 230, 213, 0.8);
-  margin-top: 10px;
-  font-size: 15px;
-}
-
-/* ==========================================
    SECTION 9: DIGITAL GIFT CARD PREVIEW
    ========================================== */
 
@@ -1283,11 +1315,13 @@ a {
   font-size: 13px;
   border: 1px solid rgba(210, 164, 119, 0.3);
   border-radius: 2px;
+  color: var(--ivory);
 }
 
 .theme-btn.active {
   background-color: var(--terracotta);
   border-color: var(--terracotta);
+  color: #FFF9F0;
 }
 
 .gift-card-visual {
@@ -1304,22 +1338,26 @@ a {
 }
 
 .gift-card-visual.theme-espresso {
-  background-color: var(--espresso);
-  color: var(--ivory);
+  background-color: #211713;
+  color: #FFF9F0;
+}
+
+.gift-card-visual.theme-espresso .editorial-label {
+  color: #D2A477;
 }
 
 .gift-card-visual.theme-terracotta {
-  background-color: var(--terracotta);
-  color: var(--cream);
+  background-color: #B86B49;
+  color: #FFF9F0;
 }
 
 .gift-card-visual.theme-ivory {
-  background-color: var(--ivory);
-  color: var(--espresso);
+  background-color: #FFF9F0;
+  color: #211713;
 }
 
 .gift-card-visual.theme-ivory .editorial-label {
-  color: var(--terracotta);
+  color: #8F5038;
 }
 
 .gift-card-top,
@@ -1687,8 +1725,6 @@ a {
   .intro-editorial-grid,
   .studio-grid,
   .today-cards-grid,
-  .craft-top-grid,
-  .journal-grid,
   .gift-grid,
   .reviews-grid,
   .visit-grid,

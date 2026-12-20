@@ -22,7 +22,34 @@ if (menuToggle && navLinks) {
   });
 }
 
-// 2. SMART MENU SEARCH & CATEGORY FILTERS
+// 2. THEME TOGGLE
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = themeToggle ? themeToggle.querySelector(".theme-icon") : null;
+const savedTheme = localStorage.getItem("avyan-theme");
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.body.classList.toggle("light-theme", isLight);
+
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+  }
+  if (themeIcon) {
+    themeIcon.textContent = isLight ? "☀" : "☾";
+  }
+  localStorage.setItem("avyan-theme", isLight ? "light" : "dark");
+}
+
+applyTheme(savedTheme === "light" ? "light" : "dark");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    applyTheme(document.body.classList.contains("light-theme") ? "dark" : "light");
+  });
+}
+
+// 3. SMART MENU SEARCH & CATEGORY FILTERS
 const filterButtons = document.querySelectorAll(".filter-btn");
 const productCards = document.querySelectorAll(".product-card");
 const menuSearch = document.getElementById("menuSearch");
@@ -381,60 +408,7 @@ collectionTabs.forEach((tab) => {
   });
 });
 
-// 8. TEXTURE COMPARISON SLIDER
-const compareRange = document.getElementById("compareRange");
-const compareOverlay = document.getElementById("compareOverlay");
-const compareHandle = document.getElementById("compareHandle");
-
-if (compareRange && compareOverlay && compareHandle) {
-  compareRange.addEventListener("input", () => {
-    const val = `${compareRange.value}%`;
-    compareOverlay.style.width = val;
-    compareHandle.style.left = val;
-  });
-}
-
-// 9. BEHIND THE BAKE TIMELINE
-const processStepsData = [
-  {
-    title: "01. Mixing — Flour, Water & Wild Starter",
-    desc: "Stone-milled flour and cool water rest together in autolyse before our house starter is gently folded in."
-  },
-  {
-    title: "02. Kneading — Building Gentle Strength",
-    desc: "Coil folds every thirty minutes develop elasticity without overworking the delicate dough."
-  },
-  {
-    title: "03. Proofing — 36-Hour Cold Fermentation",
-    desc: "Shaped loaves rest overnight in linen-lined baskets, deepening flavour and aroma."
-  },
-  {
-    title: "04. Scoring — The Baker’s Signature",
-    desc: "A swift, confident slash with a lame guides how the loaf blooms in the hot oven."
-  },
-  {
-    title: "05. Baking — Stone Hearth & Steam",
-    desc: "Baked on blazing stone hearths with a burst of steam for a deeply caramelised, blistered crust."
-  }
-];
-
-const processStepButtons = document.querySelectorAll(".process-step");
-const processTitle = document.getElementById("processTitle");
-const processDesc = document.getElementById("processDesc");
-
-processStepButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    processStepButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const step = processStepsData[Number(btn.dataset.step)];
-    if (step && processTitle && processDesc) {
-      processTitle.textContent = step.title;
-      processDesc.textContent = step.desc;
-    }
-  });
-});
-
-// 10. DIGITAL GIFT CARD PREVIEW
+// 9. DIGITAL GIFT CARD PREVIEW
 const giftRecipient = document.getElementById("giftRecipient");
 const giftAmount = document.getElementById("giftAmount");
 const previewRecipient = document.getElementById("previewRecipient");
